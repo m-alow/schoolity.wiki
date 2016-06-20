@@ -12,7 +12,20 @@ Every authenticated request should have these headers too:
 Unauthenticated requests:
   - Sign up
   - Sign in
- 
+
+## Common Responses 
+These will not be repeated in every request.
+  - Not Found
+    - 404 Not Found
+    - { 'Not Found.' } *optional*
+  - Unauthenticated
+    - When X-User-Email or X-User-Token are missing.
+    - 401 Unauthorized 
+    - { errors: 'Invalid email and token combination' }
+  - Unauthorized
+    - 403 Forbidden
+    - { 'You are not authorized.' }
+
 ## User Account
 A user must have these fields:
   - Email (Unique).
