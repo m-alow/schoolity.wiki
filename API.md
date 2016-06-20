@@ -1,16 +1,82 @@
 # API
 
-## User Account
-### Sign up
-### Sign in
+## Headers
+Every request should have these headers:
+  - Content-Type: application/json
+  - Accept: application/json
 
-## Authentication 
+Every authenticated request should have these headers too:
+  - X-User-Email: an existent user's email.
+  - X-User-Token: authentication token. see sign in below.
+
+Unauthenticated requests:
+  - Sign up
+  - Sign in
+ 
+## User Account
+A user must have these fields:
+  - Email (Unique).
+  - Password (8 characters at least).
+  - First Name (2 characters at least).
+  - Last Name (2 characters at least).
+
+### Sign up
+  - **POST** /api/v1/sign_up
+  - Parameters: { user: { email, password, first_name, last_name } }
+  - Response:
+    - Success:
+      - 200 OK
+      - { email, authentication_token, first_name, last_name } --*serialize user*
+    - Failure:
+      - 422 Unproccessable Entity 
+      - { errors }
+
+### Sign in
+  - **POST** /api/v1/sign_in
+  - Parameters: { user: { email, password } }
+  - Response:
+    - Success:
+      - 200 OK
+      - { email, authentication_token, first_name, last_name } --*serialize user*
+    - Failure:
+      - 422 Unproccessable Entity 
+      - { errors }
 
 ## Parent
+
 ### Following Students
+Following requires:
+  - Following code: taken from the school.
+  - Student full name: first + father + last.
+  - Relationship: Father, Mother...
+
 #### Follow a student
+  - **POST** /api/v1/parent/followings
+  - Parameters: { following: { code, full_name, relationship } }
+  - Response:
+    - Success:
+      - 200 OK
+      - { id, relationship, student: { id, name } } -- *serialize following*
+    - Failure:
+      - 422 Unproccessable Entity 
+      - { errors }
+
 #### Unfollow a student
+  - **DELETE** /api/v1/parent/followings/:following_id
+  - Response:
+    - Success:
+      - 200 OK
+      - { "Successfully unfollowed" }
+    - Non existent following:
+      - 404 Not found
+      - { 'Not found.' }
+
 #### View followed students list
+  - **GET** /api/v1/parent/followings
+  - Response:
+    - Success:
+      - 200 OK
+      - [ { id, relationship, student: { id, name } } ] -- *serialize following*
 
 ### Timetable
 
