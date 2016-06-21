@@ -106,7 +106,7 @@ Following requires:
     
 ### Agenda
 
-#### View a student's current timetable
+#### View a student's agenda on a specific date
   - **GET** /api/v1/parent/followings/:following_id/agendas/:year-:month-:day 
   - Response:
     - Success:
