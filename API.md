@@ -106,6 +106,22 @@ Following requires:
     
 ### Agenda
 
+#### View a student's current timetable
+  - **GET** /api/v1/parent/followings/:following_id/agendas/:year-:month-:day 
+  - Response:
+    - Success:
+      - 200 OK
+      - { date, content_type, content, classroom: { id, name, class, school }, lessons: [ lesson ]
+      - lesson: { subject, order, content_type, content, activity }
+      - activity: { content_type, content }
+    - No Timetable:
+      - When there is no active current timetable for student's classroom
+      - 404 Not Found
+      - { 'There is no timetable.' }
+    - Weekend:
+      - 404 Not Found
+      - { 'Weekend' }
+
 ### Notifications
 
 ### Feed
