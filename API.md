@@ -17,14 +17,14 @@ Unauthenticated requests:
 These will not be repeated in every request.
   - Not Found
     - 404 Not Found
-    - { 'Not Found.' } *optional*
+    - { errors: ['Not Found.'] } *optional*
   - Unauthenticated
     - When X-User-Email or X-User-Token are missing.
     - 401 Unauthorized 
-    - { errors: 'Invalid email and token combination' }
+    - { errors: ['Invalid email and token combination'] }
   - Unauthorized
     - 403 Forbidden
-    - { 'You are not authorized.' }
+    - { errors: ['You are not authorized.'] }
 
 ## User Account
 A user must have these fields:
@@ -82,7 +82,7 @@ Following requires:
       - { "Successfully unfollowed" }
     - Non existent following:
       - 404 Not found
-      - { 'Not found.' }
+      - { errors: ['Not found.'] }
 
 #### View followed students list
   - **GET** /api/v1/parent/followings
@@ -102,7 +102,7 @@ Following requires:
     - No Timetable:
       - When there is no active current timetable for student's classroom
       - 404 Not Found
-      - { 'There is no timetable.' }
+      - { errors: ['There is no timetable.'] }
     
 ### Agenda
 
@@ -117,10 +117,10 @@ Following requires:
     - No Timetable:
       - When there is no active current timetable for student's classroom
       - 404 Not Found
-      - { 'There is no timetable.' }
+      - { errors: ['There is no timetable.'] }
     - Weekend:
       - 404 Not Found
-      - { 'Weekend' }
+      - { errors: ['Weekend'] }
 
 ### Notifications
 
