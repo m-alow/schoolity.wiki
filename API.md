@@ -98,7 +98,7 @@ Following requires:
   - Response:
     - Success:
       - 200 OK
-      - { id, classroom: { id, name, class, school }, weekends: [ day ], periods_number, periods: [ { day, order, subject } ] }
+      - { id, classroom: { id, name, school_class, school }, weekends: [ day ], periods_number, periods: [ { day, order, subject } ] }
     - No Timetable:
       - When there is no active current timetable for student's classroom
       - 404 Not Found
@@ -111,7 +111,7 @@ Following requires:
   - Response:
     - Success:
       - 200 OK
-      - { date, content_type, content, classroom: { id, name, class, school }, lessons: [ lesson ]
+      - { date, content_type, content, classroom: { id, name, school_class, school }, lessons: [ lesson ]
       - lesson: { subject, order, content_type, content, activity }
       - activity: { content_type, content }
     - No Timetable:
