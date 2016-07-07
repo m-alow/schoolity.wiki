@@ -135,6 +135,31 @@ Following requires:
       - classroom: { id, name, school_class, school }
       - subject: { name }
 
+### Comments
+
+You can comment on:
+  - **Grades**: /api/v1/parent/grades/:id
+
+
+#### view comments of a commentable object
+  - **GET** /api/v1/parent/commentables/:commentable_id/comments
+  - Response:
+    - Success:
+      - 200 OK
+      - [ comment ]
+      - comment: { id, user, role, body, created_at, updated_at }
+
+### comment on a commentable object
+  - **POST** /api/v1/parent/commentables/:commentable_id/comments
+  - Parameters: { comment: { body } }
+  - Response:
+    - Success:
+      - 200 OK
+      - { comment }
+    - Failure:
+      - 422 Unproccessable Entity 
+      - { errors }
+
 ### Notifications
 
 ### Feed
