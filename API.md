@@ -123,6 +123,8 @@ Following requires:
       - { errors: ['Weekend'] }
 
 ### Grades 
+
+#### View a student grades
   - **GET** /api/v1/parent/followings/:following_id/grades
   - Response:
     - Success:
@@ -133,7 +135,6 @@ Following requires:
       - classroom: { id, name, school_class, school }
       - subject: { name }
 
-#### View a student grades
 ### Notifications
 
 ### Feed
