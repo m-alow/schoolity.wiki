@@ -122,6 +122,18 @@ Following requires:
       - 404 Not Found
       - { errors: ['Weekend'] }
 
+### Grades 
+  - **GET** /api/v1/parent/followings/:following_id/grades
+  - Response:
+    - Success:
+      - 200 OK
+      - [ grades ]
+      - grade: { id, score, exam }
+      - exam: { id, date, score, minimum_score, classroom, subject }
+      - classroom: { id, name, school_class, school }
+      - subject: { name }
+
+#### View a student grades
 ### Notifications
 
 ### Feed
