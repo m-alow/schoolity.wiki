@@ -131,7 +131,7 @@ Following requires:
       - 200 OK
       - [ grades ]
       - grade: { id, score, exam }
-      - exam: { id, date, score, minimum_score, classroom, subject }
+      - exam: { id, date, score, minimum_score, classroom, subject, description }
       - classroom: { id, name, school_class, school }
       - subject: { name }
 
