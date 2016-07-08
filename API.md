@@ -160,6 +160,24 @@ You can comment on:
       - 422 Unproccessable Entity 
       - { errors }
 
+#### delete a comment 
+  - **DELETE** /api/v1/comments/:id
+  - Response:
+    - Success:
+      - 200 OK
+      - { 'deleted' }
+
+#### update a comment
+  - **POST** /api/v1/comments/:id
+  - Parameters: { comment: { body } }
+  - Response:
+    - Success:
+      - 200 OK
+      - { comment }
+    - Failure:
+      - 422 Unproccessable Entity 
+      - { errors }
+
 ### Notifications
 
 ### Feed
