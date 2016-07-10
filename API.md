@@ -138,7 +138,7 @@ Following requires:
 ### Comments
 
 You can comment on:
-  - **Grades**: /api/v1/parent/grades/:id
+  - **Grades**: /api/v1/parent/grades/:id/comments
 
 
 #### view comments of a commentable object
