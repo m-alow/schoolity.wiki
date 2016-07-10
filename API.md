@@ -112,8 +112,9 @@ Following requires:
     - Success:
       - 200 OK
       - { date, content_type, content, classroom: { id, name, school_class, school }, lessons: [ lesson ]
-      - lesson: { subject, order, content_type, content, activity }
+      - lesson: { subject, order, content_type, content, activity, behavior }
       - activity: { content_type, content }
+      - behavior: { content_type, content }
     - No Timetable:
       - When there is no active current timetable for student's classroom
       - 404 Not Found
