@@ -136,11 +136,21 @@ Following requires:
       - classroom: { id, name, school_class, school }
       - subject: { name }
 
+### Announcements
+
+#### View announcements
+  - **GET** /api/v1/parent/announcements
+  - Response:
+    - Success:
+      - 200 OK
+      - [ announcement ]
+      - announcement: { id, announceable_type, announceable, title, body, created_at }
+
 ### Comments
 
 You can comment on:
   - **Grades**: /api/v1/parent/grades/:id/comments
-
+  - **Announcements**: /api/v1/parent/announcements/:id/comments
 
 #### view comments of a commentable object
   - **GET** /api/v1/parent/commentables/:commentable_id/comments
