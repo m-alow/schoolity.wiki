@@ -193,3 +193,12 @@ You can comment on:
 
 ### Feed
 
+#### View feed
+  - **GET** /api/v1/parent/feed
+  - parameters:
+    - page
+  - Response:
+    - Success:
+      - 200 OK
+      - [ { type, entry } ]
+
