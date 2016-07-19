@@ -146,11 +146,44 @@ Following requires:
       - [ announcement ]
       - announcement: { id, announceable_type, announceable, title, body, created_at }
 
+
+### Messages
+
+#### Send a message
+  - **POST** /api/v1/parent/followings/:following_id/messages
+  - Parameters:
+    - { message: { type, ** } }
+    - type: basic
+      - basic: ** => subject, body ..ie { message: { "basic", subject: "S" , body: "B" } }
+  - Response:
+    - Success:
+      - 200 OK
+      - { message }
+
+#### View messages
+  - **GET** /api/v1/parent/followings/:following_id/messages
+  - Response:
+    - Success:
+      - 200 OK
+      - [ message ]
+      - message: { id, studen, message_type, content_type, content}
+      - message_type: complaint, suggestion or absence justification 
+
+
+#### View a message
+  - **GET** /api/v1/parent/messages/:id
+  - Response:
+    - Success:
+      - 200 OK
+      - { message }
+
+
 ### Comments
 
 You can comment on:
   - **Grades**: /api/v1/parent/grades/:id/comments
   - **Announcements**: /api/v1/parent/announcements/:id/comments
+  - **Messages**: /api/v1/parent/messages/:id/comments
 
 #### view comments of a commentable object
   - **GET** /api/v1/parent/commentables/:commentable_id/comments
