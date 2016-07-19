@@ -153,8 +153,9 @@ Following requires:
   - **POST** /api/v1/parent/followings/:following_id/messages
   - Parameters:
     - { message: { type, ** } }
-    - type: basic
+    - type: basic or absence
       - basic: ** => subject, body ..ie { message: { "basic", subject: "S" , body: "B" } }
+      - absence: ** => date(1i), date(2i), date(3i), reason ..ie { message: { date(1i): '2016', date(2i): '10', date(3i): '30', reason: 'school is boring' } }
   - Response:
     - Success:
       - 200 OK
