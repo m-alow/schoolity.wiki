@@ -183,6 +183,25 @@ Following requires:
       - 200 OK
       - activity: { id, content_type, content }
 
+### Behaviors
+
+#### View a student behaviors
+  - **GET** /api/v1/parent/followings/:following_id/behaviors
+  - Response:
+    - Success:
+      - 200 OK
+      - [ behavior ]
+      - behavior: { id, content_type, content }
+      - content: rated => { rating, notes }
+
+#### View a behavior
+  - **GET** /api/v1/parent/behaviors/:id
+  - Response:
+    - Success:
+      - 200 OK
+      - behavior: { id, content_type, content }
+
+
 ### Messages
 
 #### Send a message
@@ -223,6 +242,7 @@ You can comment on:
   - **Messages**: /api/v1/parent/messages/:id/comments
   - **Lessons**: /api/v1/parent/lessons/:id/comments
   - **Activities**: /api/v1/parent/activities/:id/comments
+  - **Behaviors**: /api/v1/parent/behaviors/:id/comments
 
 #### view comments of a commentable object
   - **GET** /api/v1/parent/commentables/:commentable_id/comments
