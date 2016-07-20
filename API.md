@@ -301,6 +301,16 @@ You can comment on:
 
 ### Notifications
 
+#### Register token 
+  - **POST** /api/v1/parent/tokens 
+  - prameters:
+    - token 
+  - response:
+    - Success:
+      - 200 OK
+      - { token }
+
+
 #### View notifications 
   - **GET** /api/v1/parent/notifications
   - parameters:
