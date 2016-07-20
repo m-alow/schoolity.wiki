@@ -1,5 +1,6 @@
 # API
 
+
 ## Headers
 Every request should have these headers:
   - Content-Type: application/json
@@ -164,6 +165,24 @@ Following requires:
       - { id, subject, order, content_type, content, activity, behavior }
       - content: basic => { title, summary, homework }
 
+### Activities
+
+#### View a student activities
+  - **GET** /api/v1/parent/followings/:following_id/activities
+  - Response:
+    - Success:
+      - 200 OK
+      - [ activity ]
+      - activity: { id, content_type, content }
+      - content: rated => { homework, participation, assessment, notes, other: { name, rating } }
+
+#### View an activity
+  - **GET** /api/v1/parent/activities/:id
+  - Response:
+    - Success:
+      - 200 OK
+      - activity: { id, content_type, content }
+
 ### Messages
 
 #### Send a message
@@ -203,6 +222,7 @@ You can comment on:
   - **Announcements**: /api/v1/parent/announcements/:id/comments
   - **Messages**: /api/v1/parent/messages/:id/comments
   - **Lessons**: /api/v1/parent/lessons/:id/comments
+  - **Activities**: /api/v1/parent/activities/:id/comments
 
 #### view comments of a commentable object
   - **GET** /api/v1/parent/commentables/:commentable_id/comments
