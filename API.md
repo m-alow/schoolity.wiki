@@ -283,6 +283,16 @@ You can comment on:
 
 ### Notifications
 
+#### View notifications 
+  - **GET** /api/v1/parent/notifications
+  - parameters:
+    - page
+  - Response:
+    - Success:
+      - 200 OK
+      - [ { id, notifiable_type, notifiable_id, read_at, summary } ]
+
+
 ### Feed
 
 #### View feed
