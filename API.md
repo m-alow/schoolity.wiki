@@ -201,6 +201,23 @@ Following requires:
       - 200 OK
       - behavior: { id, content_type, content }
 
+### Absences
+
+#### View a student absences
+  - **GET** /api/v1/parent/followings/:following_id/absences
+  - Response:
+    - Success:
+      - 200 OK
+      - [ absence ]
+      - absence: { id, student, date, notes }
+
+#### View an absence
+  - **GET** /api/v1/parent/absences/:id
+  - Response:
+    - Success:
+      - 200 OK
+      - { absence }
+
 
 ### Messages
 
@@ -243,6 +260,7 @@ You can comment on:
   - **Lessons**: /api/v1/parent/lessons/:id/comments
   - **Activities**: /api/v1/parent/activities/:id/comments
   - **Behaviors**: /api/v1/parent/behaviors/:id/comments
+  - **Absences**: /api/v1/parent/absences/:id/comments
 
 #### view comments of a commentable object
   - **GET** /api/v1/parent/commentables/:commentable_id/comments
