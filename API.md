@@ -146,6 +146,13 @@ Following requires:
       - [ announcement ]
       - announcement: { id, announceable_type, announceable, title, body, created_at }
 
+#### View an announcement
+  - **GET** /api/v1/parent/announcements/:id
+  - Response:
+    - Success:
+      - 200 OK
+      - { id, announceable_type, announceable, title, body, created_at }
+
 
 ### Messages
 
