@@ -227,7 +227,7 @@ Following requires:
     - { message: { type, ** } }
     - type: complaint, suggestion or absence_justification
       - complaint, suggestion: ** => subject, body ..ie { message: { "complaint", subject: "S" , body: "B" } }
-      - absence_justification: ** => date(1i), date(2i), date(3i), reason ..ie { message: {type: "absence_justification", date(1i): '2016', date(2i): '10', date(3i): '30', reason: 'school is boring' } }
+      - absence_justification: ** => date: { year, month, day }, reason ..ie { message: {type: "absence_justification", date: {year: '2016', month: '10', day: '30' }, reason: 'school is boring' } }
   - Response:
     - Success:
       - 200 OK
