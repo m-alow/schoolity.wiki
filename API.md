@@ -56,6 +56,13 @@ A user must have these fields:
       - 422 Unproccessable Entity 
       - { errors }
 
+### Sign out
+  - **DELETE** /api/v1/sign_out
+  - Response:
+    - Success:
+      - 200 OK
+
+
 ## Parent
 
 ### Following Students
