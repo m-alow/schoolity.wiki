@@ -257,6 +257,22 @@ Following requires:
       - 200 OK
       - { message }
 
+### Subjects
+
+#### View a student absences
+  - **GET** /api/v1/parent/followings/:following_id/subjects
+  - Response:
+    - Success:
+      - 200 OK
+      - [ subject ]
+      - subject: { id, name, description }
+
+#### View a subject 
+  - **GET** /api/v1/parent/subject/:id
+  - Response:
+    - Success:
+      - 200 OK
+      - { subject }
 
 ### Comments
 
